@@ -6,6 +6,12 @@ A Windows desktop video editor with an AI assistant that edits your timeline, an
 
 **[Download the latest installer](https://github.com/ar3emis/cuetwin/releases/latest)** · [Website](https://cuetwin.athiangames.com) · [All features](docs/FEATURES.md) · [Roadmap](docs/ROADMAP.md) · [Report a bug](https://github.com/ar3emis/cuetwin/issues/new)
 
+![An AI agent building an edit in CueTwin through its local API](docs/media/agent-edit.gif)
+
+*An external AI agent importing clips, trimming, adding titles and transitions. No mouse or screen control: it calls CueTwin's local API, and every step can be undone.*
+
+If CueTwin is useful to you, a star helps other people find it.
+
 ## Highlights
 
 - **Multi-track editing:** trim, split, ripple delete, magnet, clip speed, nested sections, several timelines per project.
@@ -47,6 +53,20 @@ Your keys, voices, recordings and projects stay on your computer. Nothing in thi
 ### Uninstall
 
 Windows **Settings > Apps > Installed apps > CueTwin > Uninstall**. Your projects are kept.
+
+## Let your AI agent edit (MCP)
+
+CueTwin ships an MCP server, so clients that can run local MCP servers can edit your timeline. You need Node.js 20 or newer, and CueTwin must be running. For Claude Code, in PowerShell:
+
+```powershell
+claude mcp add cuetwin -- node "$env:LOCALAPPDATA\Programs\CueTwin\resources\automation\automation-mcp.cjs"
+```
+
+Then ask, for example: *"In CueTwin, import the clips in D:\footage, cut them to 4 seconds each, add a title and dissolve between them."*
+
+The server listens only on your own computer and uses a new access token each session. Details: [docs/external-ai-control.md](docs/external-ai-control.md).
+
+![CueTwin editor](docs/media/screenshot.png)
 
 ## Build from source
 
