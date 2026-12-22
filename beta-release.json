@@ -1,0 +1,23 @@
+{
+  "version": "1.2.2",
+  "thirdPartyDistributionReviewed": false,
+  "cleanWindowsCpuTested": false,
+  "cleanWindowsGpuTested": false,
+  "signedInstallerTested": false,
+  "betaSupportReady": false,
+  "evidence": {},
+  "automatedChecks": {
+    "recordedAt": "2026-09-25T23:05:00+05:30",
+    "installerSha256": "9d66a7f62378078a16ab95d403b22064b6b57f1aef8349f298c8424b5b4be08e",
+    "payloadChecks": true,
+    "packageAudit": true,
+    "modelWeightsExcluded": true,
+    "ffmpegChecksumAndLicense": true,
+    "aiLicensesBundled": true,
+    "thirdPartyNoticesShipped": true,
+    "latestYmlMatchesInstaller": true,
+    "cleanProfileSmoke": true,
+    "evidence": "docs/release-evidence/automated-checks-1.1.0.md",
+    "note": "Objective checks only; the five manual sign-offs above remain false until done by a person."
+  }
+}

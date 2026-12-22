@@ -1,0 +1,9 @@
+# Qwen inference, prompt voice design and professional speaker adaptation.
+# Torch/torchaudio are selected for CPU or CUDA by the runtime installer.
+# Do not put Chatterbox or its Transformers 5 dependency in this environment.
+qwen-tts==0.1.1
+fastapi==0.141.1
+uvicorn==0.52.3
+numpy==1.26.4
+soundfile==0.14.0
+safetensors==0.5.3

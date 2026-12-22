@@ -1,0 +1,18 @@
+{
+  "mode": "beta",
+  "storeId": null,
+  "productId": null,
+  "variantIds": [],
+  "salesUrl": "https://cuetwin.athiangames.com",
+  "portalUrl": "https://app.lemonsqueezy.com/my-orders",
+  "offlineDays": 7,
+  "websiteUrl": "https://cuetwin.athiangames.com",
+  "issuesUrl": "https://github.com/ar3emis/cuetwin/issues",
+  "privacyUrl": "https://cuetwin.athiangames.com/privacy/",
+  "bugReportBaseUrl": "https://cuetwin.athiangames.com",
+  "updateFeed": {
+    "provider": "github",
+    "owner": "ar3emis",
+    "repo": "cuetwin"
+  }
+}

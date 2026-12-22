@@ -1,0 +1,142 @@
+{
+  "name": "cuetwin",
+  "productName": "CueTwin",
+  "version": "1.2.2",
+  "description": "Conversational AI video editor with local voice cloning",
+  "main": "electron/main.cjs",
+  "author": "Athian Games",
+  "license": "MIT",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"wait-on http://127.0.0.1:5273 && electron .\"",
+    "build": "tsc --noEmit && vite build",
+    "start": "electron .",
+    "pack": "npm run build && electron-builder --win",
+    "dist:beta": "npm run build && electron-builder --win nsis --x64 --publish never",
+    "publish:source": "node scripts/publish-source.cjs",
+    "test": "node --test tests/*.test.cjs",
+    "publish:beta": "node scripts/publish-release.cjs",
+    "release": "node scripts/release.cjs",
+    "restore:assets": "node scripts/restore-dev-assets.cjs",
+    "dist:personal": "node scripts/package-personal.cjs"
+  },
+  "dependencies": {
+    "@remotion/media": "^4.0.286",
+    "@remotion/player": "^4.0.286",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.286",
+    "uuid": "^11.1.0",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@types/uuid": "^10.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "electron": "44.4.3",
+    "electron-builder": "^25.1.8",
+    "rcedit": "^5.0.2",
+    "typescript": "^5.8.3",
+    "vite": "^6.0.7",
+    "wait-on": "^8.0.2"
+  },
+  "build": {
+    "appId": "com.cuetwin.app",
+    "productName": "CueTwin",
+    "copyright": "Copyright (c) 2026 Athian Games",
+    "directories": {
+      "output": "release/beta",
+      "buildResources": "assets"
+    },
+    "electronDist": "node_modules/electron/dist",
+    "npmRebuild": false,
+    "asar": true,
+    "afterPack": "electron/afterPack.cjs",
+    "files": [
+      "package.json",
+      "dist/**/*",
+      "electron/**/*",
+      "assets/**/*",
+      "!**/*.bak*",
+      "!**/*.bak*/**",
+      "!**/scratch{,/**/*}",
+      "!electron/**/*.test.*"
+    ],
+    "extraResources": [
+      {
+        "from": "assets/THIRD-PARTY-NOTICES.txt",
+        "to": "THIRD-PARTY-NOTICES.txt"
+      },
+      {
+        "from": "bundled-ffmpeg",
+        "to": "ffmpeg",
+        "filter": [
+          "ffmpeg.exe",
+          "ffprobe.exe",
+          "LICENSE",
+          "manifest.json",
+          "README.txt"
+        ]
+      },
+      {
+        "from": "bundled-ai",
+        "to": "cuetwin-ai/cuetwin-qwen35-v1",
+        "filter": [
+          "bin/**/*",
+          "LICENSE-*.txt",
+          "manifest.json",
+          "!**/*.gguf"
+        ]
+      },
+      {
+        "from": "voice-runtime",
+        "to": "voice-runtime",
+        "filter": [
+          "*.py",
+          "requirements-*.txt",
+          "manifest.json",
+          "backend/*.py",
+          "wheels/*",
+          "!backend/test_*",
+          "!backend/smoke_test*",
+          "!**/*.bak*",
+          "!**/__pycache__/**",
+          "!voices/**"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "CueTwin",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "CueTwin-Beta-Setup-x64.exe"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "ar3emis",
+        "repo": "cuetwin",
+        "releaseType": "release"
+      }
+    ]
+  }
+}

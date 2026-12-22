@@ -1,0 +1,61 @@
+CueTwin - Third-party notices
+=============================
+
+CueTwin (c) 2026 Athian Games. CueTwin bundles, or downloads on first use,
+the third-party components listed below. Each remains under its own licence;
+the full licence texts that ship with the installer are referenced per entry.
+
+A. Shipped inside the installer
+-------------------------------
+
+Electron (MIT) and Chromium (BSD-3-Clause and others)
+  https://github.com/electron/electron
+  Full texts: LICENSE.electron.txt and LICENSES.chromium.html in the install folder.
+
+React, React DOM (MIT) - Copyright (c) Meta Platforms, Inc. and affiliates.
+zustand (MIT) - Copyright (c) 2019 Paul Henschel.
+uuid (MIT) - Copyright (c) 2010-2020 Robert Kieffer and other contributors.
+
+Remotion, @remotion/player, @remotion/media (Remotion License)
+  https://www.remotion.dev/license - free for individuals and companies of up
+  to 3 people; larger for-profit organisations need a Remotion company licence.
+
+FFmpeg 8.1.1 (GPL v3; "full_build" by gyan.dev)
+  resources/ffmpeg/ffmpeg.exe and ffprobe.exe are unmodified builds run as
+  separate processes. Licence: resources/ffmpeg/LICENSE. Build details and
+  configure flags: resources/ffmpeg/README.txt and manifest.json.
+  Corresponding source: https://github.com/FFmpeg/FFmpeg/commit/239f2c733d
+  and https://www.gyan.dev/ffmpeg/builds/ (build scripts and library sources).
+
+llama.cpp / ggml, release b11062 (MIT) - Copyright (c) 2023-2026 The ggml authors.
+  Licence: resources/cuetwin-ai/cuetwin-qwen35-v1/LICENSE-runtime.txt
+  https://github.com/ggml-org/llama.cpp
+
+py-webrtcvad 2.0.10 (MIT) - Copyright (c) 2016 John Wiseman.
+  Licence: resources/voice-runtime/wheels/LICENSE-webrtcvad.txt
+  (includes the WebRTC VAD code, BSD-3-Clause, Copyright (c) 2011 The WebRTC project authors).
+
+B. Downloaded on first use (not inside the installer)
+-----------------------------------------------------
+
+Qwen3.5-4B and Qwen3.5-9B language models (Apache License 2.0) - Qwen team,
+  Alibaba Cloud. GGUF quantisations by Unsloth, downloaded from pinned Hugging
+  Face revisions and checked by SHA-256.
+  Licence: resources/cuetwin-ai/cuetwin-qwen35-v1/LICENSE-Qwen3.5-4B.txt / -9B.txt
+
+Voice runtime Python packages, installed from PyPI by the CueTwin voice setup:
+  faster-whisper 1.2.1 (MIT) - SYSTRAN
+  CTranslate2 4.5.0 (MIT) - OpenNMT
+  Whisper model weights (MIT) - OpenAI, via Systran/faster-whisper conversions
+  qwen-tts 0.1.1 and Qwen3-TTS models (Apache License 2.0) - Qwen team, Alibaba Cloud
+  chatterbox-tts 0.1.7 (MIT) - Resemble AI
+  Resemblyzer 0.1.4 (Apache License 2.0) - Resemble AI
+  DeepFilterNet 0.5.6 (MIT or Apache License 2.0) - Hendrik Schroeter
+  PyTorch / torchaudio (BSD-3-Clause), NumPy (BSD-3-Clause), SciPy (BSD-3-Clause),
+  librosa (ISC), soundfile (BSD-3-Clause), FastAPI (MIT), Uvicorn (BSD-3-Clause),
+  python-multipart (Apache License 2.0), requests (Apache License 2.0),
+  safetensors (Apache License 2.0), setuptools (MIT)
+  Each package's licence is installed alongside it in the voice runtime's
+  site-packages folder.
+
+C. Microsoft Visual C++ runtime and Windows components are provided by Windows.
